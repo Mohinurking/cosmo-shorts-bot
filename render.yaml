@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: storyplay-backend
+    env: python
+    plan: free
+    buildCommand: "echo no build needed"
+    startCommand: "python3 server.py"
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: APP_TOKEN
+        sync: false
+      - key: USER_DAILY_LIMIT
+        value: "30"
+      - key: GLOBAL_DAILY_CAP
+        value: "45"
